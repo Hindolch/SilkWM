@@ -67,10 +67,10 @@ def draw_law_inset(ax, law: dict, band: tuple[float, float] | None, fs: float) -
 
 
 def draw_banner(out: Path, p2: np.ndarray, strain: np.ndarray, rupt: np.ndarray, edges: np.ndarray,
-                widths: np.ndarray, landing: int, law: dict, ramp, norm) -> None:
+                widths: np.ndarray, landing: int, law: dict, ramp, norm, t_ms: float) -> None:
     """One portrait panel for sharing: the web just before the first thread breaks, plus a large law inset.
 
-    p2 (N, 2) projected node positions, strain and rupt (E,) for that frame.
+    p2 (N, 2) projected node positions, strain and rupt (E,) for that frame, t_ms its time after contact.
     """
     import matplotlib.pyplot as plt
     from matplotlib.collections import LineCollection
@@ -79,9 +79,10 @@ def draw_banner(out: Path, p2: np.ndarray, strain: np.ndarray, rupt: np.ndarray,
     lo, hi = p2.min(0), p2.max(0)
     pad = 0.03 * (hi - lo)
     lo, hi = lo - pad, hi + pad
-    web_w = 0.96
+    web_w = 0.86
+    web_top = 0.895
     web_h = web_w * 4.0 * (hi[1] - lo[1]) / (hi[0] - lo[0]) / 5.0          # axes box matches the data aspect
-    ax = fig.add_axes((0.02, 0.985 - web_h, web_w, web_h))
+    ax = fig.add_axes(((1.0 - web_w) / 2, web_top - web_h, web_w, web_h))
     ax.set_axis_off()
     ax.set_xlim(lo[0], hi[0])
     ax.set_ylim(lo[1], hi[1])
@@ -92,7 +93,9 @@ def draw_banner(out: Path, p2: np.ndarray, strain: np.ndarray, rupt: np.ndarray,
     ax.add_collection(LineCollection(seg, colors=colors, linewidths=widths[keep], capstyle="round"))
     ax.plot(*p2[landing], "o", ms=8, color=INK, zorder=5)
 
-    web_bottom = 0.985 - web_h
+    web_bottom = web_top - web_h
+    fig.text(0.5, 0.975, f"{t_ms:.1f} ms after impact,\njust before the first thread snaps", fontsize=11,
+             color=INK, ha="center", va="top", linespacing=1.3)
     cax = fig.add_axes((0.22, web_bottom - 0.045, 0.56, 0.016))
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=ramp), cax=cax, orientation="horizontal")
     cb.outline.set_visible(False)
@@ -100,7 +103,7 @@ def draw_banner(out: Path, p2: np.ndarray, strain: np.ndarray, rupt: np.ndarray,
     cb.ax.tick_params(labelsize=9, colors=MUTED, length=0, pad=3)
 
     fs = 11.0
-    ins = fig.add_axes((0.27, 0.205, 0.5, 0.19))
+    ins = fig.add_axes((0.27, 0.19, 0.5, 0.175))
     draw_law_inset(ins, law, None, fs)
     fig.text(0.5, 0.025, "the four numbers the model had to\nread out of the protein sequence", fontsize=10,
              color=MUTED, ha="center", va="bottom", linespacing=1.35)
@@ -112,9 +115,10 @@ def draw_banner(out: Path, p2: np.ndarray, strain: np.ndarray, rupt: np.ndarray,
     #   limits fitted to this one frame.
     # Colour and lines: the same ramp, normalisation (strain over failure strain 0.257, clipped to [0, 1]) and
     #   line weights as the README figure. The figure is 4 x 5 inches so those weights survive being shown small.
+    # Caption: the one line at the top, its time computed from the frame index and the simulator frame step.
     # Mass: drawn at its landing node, larger than in the README figure so it reads on a phone.
     # Inset: the same bilinear law, parameters from the rollout's material vector, without the shaded strain
-    #   band (it covered almost the whole curve and adds little at small size). No title, panel labels or numbers.
+    #   band (it covered almost the whole curve and adds little at small size). No panel labels and no other numbers.
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=200, facecolor=BG)
     plt.close(fig)
@@ -169,7 +173,7 @@ def main() -> None:
     norm = Normalize(0.0, 1.0)
     if args.banner:
         draw_banner(args.banner_out, pos[first - 1] @ proj.T, strain[first - 1], rupt[first - 1], edges, widths,
-                    landing, law, ramp, norm)
+                    landing, law, ramp, norm, (first - 1) * frame_ms)
         return
     fig_w, fig_h = 15.0, 5.0
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=200, facecolor=BG)
