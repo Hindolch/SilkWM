@@ -147,7 +147,7 @@ def main() -> None:
             color=INK)
     # Material input: the three arms.
     chips = [(SEQ, "sequence", "the species' own"), (CTL, "shuffled", "another species' sequence"),
-             (ORACLE, "oracle", "the true law parameters")]
+             (ORACLE, "given the true law", "")]
     ax.text(wx + 2, wy + wh - 6.2, "material input, one of", fontsize=8.5, color=MUTED, va="center")
     for i, (c, name, note) in enumerate(chips):
         cy = wy + wh - 10.2 - 3.6 * i
@@ -207,7 +207,7 @@ def main() -> None:
     ax.text(110.7, 47.5, "Result", ha="center", va="center", fontsize=10.5, weight="bold", color=INK)
     ax.text(110.7, 43.6, "first-break error on\n15 species never seen\nin training", ha="center", va="center", fontsize=8.5,
             color=MUTED, linespacing=1.3)
-    ax.text(110.7, 8.4, "only the oracle beats\nguessing the mean", ha="center", va="center", fontsize=8.5,
+    ax.text(110.7, 9.0, "only the model given\nthe true law beats\nguessing the mean", ha="center", va="center", fontsize=8.5,
             weight="bold", color=INK, linespacing=1.3)
     ax.text(110.7, 3.6, "dashed: guessing the mean\nbars: 3 seeds each", ha="center", va="center",
             fontsize=8, color=MUTED, linespacing=1.35)
@@ -220,7 +220,8 @@ def main() -> None:
     #   over failure strain with the ramp of make_web_overview.py.
     # Result panel: first-break MAE on the 75 held-out rollouts (61 break) from results/exp*/results.json.
     #   Bars span the three seeds of the sequence arm (blue) and the shuffled control (orange). The dashed
-    #   mark is each experiment's guess-the-mean baseline. The green dot is the oracle (experiment 1, one seed).
+    #   mark is each experiment's guess-the-mean baseline. The green dot is the arm given the true law
+    #   parameters instead of a sequence (experiment 1, one seed).
     #   In experiment 2 the "sequence" arm is the ridge-grounded one.
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=200, facecolor=BG)
