@@ -1,0 +1,117 @@
+{
+  "features": [
+    "E1",
+    "yield_strain",
+    "E2",
+    "failure_strain",
+    "drop_mass",
+    "drop_height",
+    "landing_x_over_radius",
+    "landing_y_over_radius"
+  ],
+  "gbt_params": {
+    "rounds": 200,
+    "learning_rate": 0.05,
+    "depth": 3,
+    "min_leaf": 5
+  },
+  "ridge_alpha": 1.0,
+  "baseline_mean_first_rupture": 66.5850622406639,
+  "train_rupturing_rollouts": 241,
+  "splits_from": "checkpoints/model.pt (stage 2)",
+  "results": {
+    "train": {
+      "gbt": {
+        "mae_frames": 2.4629913279009052,
+        "baseline_mae_frames": 15.387786022967925,
+        "n_ruptured": 241,
+        "n_rollouts": 380,
+        "relative_improvement": 0.8399385509894259,
+        "signed_mean_error_frames": -6.6631808415677445e-15,
+        "auc_survive_fail": 0.9998507418131884
+      },
+      "ridge": {
+        "mae_frames": 9.666650695106943,
+        "baseline_mae_frames": 15.387786022967925,
+        "n_ruptured": 241,
+        "n_rollouts": 380,
+        "relative_improvement": 0.3717971720767089,
+        "signed_mean_error_frames": -7.429741469358724e-15,
+        "auc_survive_fail": 0.9704170273739514
+      }
+    },
+    "val": {
+      "gbt": {
+        "mae_frames": 3.8879761870252434,
+        "baseline_mae_frames": 15.028915975103736,
+        "n_ruptured": 64,
+        "n_rollouts": 100,
+        "relative_improvement": 0.7413002911543387,
+        "signed_mean_error_frames": 0.7928027154970891,
+        "auc_survive_fail": 0.9865451388888888
+      },
+      "ridge": {
+        "mae_frames": 10.096989916704443,
+        "baseline_mae_frames": 15.028915975103736,
+        "n_ruptured": 64,
+        "n_rollouts": 100,
+        "relative_improvement": 0.3281624613890525,
+        "signed_mean_error_frames": 0.4567284526924823,
+        "auc_survive_fail": 0.9652777777777778
+      }
+    },
+    "test": {
+      "gbt": {
+        "mae_frames": 8.290482490948332,
+        "baseline_mae_frames": 15.520900568618408,
+        "n_ruptured": 54,
+        "n_rollouts": 96,
+        "relative_improvement": 0.46585042186850967,
+        "signed_mean_error_frames": -8.170879936731678,
+        "auc_survive_fail": 0.6613756613756614
+      },
+      "ridge": {
+        "mae_frames": 12.163150586456432,
+        "baseline_mae_frames": 15.520900568618408,
+        "n_ruptured": 54,
+        "n_rollouts": 96,
+        "relative_improvement": 0.2163373167244551,
+        "signed_mean_error_frames": 1.023725244497282,
+        "auc_survive_fail": 0.798941798941799
+      }
+    }
+  },
+  "test_per_silk": {
+    "silk03": {
+      "gbt": {
+        "n_ruptured": 22,
+        "mae": 8.688265031879034,
+        "baseline_mae": 20.884949075820444,
+        "auc": 0.8618881118881119
+      },
+      "ridge": {
+        "n_ruptured": 22,
+        "mae": 14.428224497839789,
+        "baseline_mae": 20.884949075820444,
+        "auc": 0.8129370629370629
+      }
+    },
+    "silk07": {
+      "gbt": {
+        "n_ruptured": 32,
+        "mae": 8.017006994058473,
+        "baseline_mae": 11.833117219917012,
+        "auc": 0.98046875
+      },
+      "ridge": {
+        "n_ruptured": 32,
+        "mae": 10.605912272380372,
+        "baseline_mae": 11.833117219917012,
+        "auc": 0.908203125
+      }
+    }
+  },
+  "frame_dt_ms": 0.5,
+  "wall_s": 0.7572534999344498,
+  "note": "train-split numbers are in-sample fit, reported only to show capacity; MAE over rupturing rollouts only"
+}

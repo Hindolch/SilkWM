@@ -1,0 +1,13 @@
+# Exact pins. torch is the CPU build: install with the CPU index, e.g.
+#   python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# Rendering: matplotlib frames, encoded through imageio-ffmpeg's bundled ffmpeg binary.
+numpy==2.5.5
+pandas==3.1.2
+pytest==9.2.0
+torch==2.15.0+cpu
+matplotlib==3.11.2
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+# Sequence experiments: frozen ESM-2 8M protein language model. Pure Python, depends only on torch;
+# weights download once to the torch hub cache, outside the repo.
+fair-esm==2.0.0

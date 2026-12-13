@@ -1,0 +1,122 @@
+{
+  "conditioned": {
+    "val": {
+      "mae": 17.42265784740448,
+      "n_ruptured": 64,
+      "baseline_mae": 15.028915975103736,
+      "auc": 0.5980902777777778
+    },
+    "test": {
+      "mae": 27.884486021818937,
+      "n_ruptured": 54,
+      "baseline_mae": 15.520900568618408,
+      "auc": 0.7224426807760141
+    }
+  },
+  "ablated": {
+    "val": {
+      "mae": 58.91193187236786,
+      "baseline_mae": 15.028915975103736,
+      "n_ruptured": 64,
+      "n_rollouts": 100,
+      "signed_mean_error": 58.75568187236786,
+      "auc": 0.4546440972222222,
+      "rmse_at": {
+        "1": 0.0019008657263095503,
+        "5": 0.004041637017712871,
+        "10": 0.00956000100393848,
+        "20": 0.020143712976314187,
+        "50": 0.061807856389431155
+      }
+    },
+    "test": {
+      "mae": 45.19004355536567,
+      "baseline_mae": 15.520900568618408,
+      "n_ruptured": 54,
+      "n_rollouts": 96,
+      "signed_mean_error": 45.19004355536567,
+      "auc": 0.4384920634920635,
+      "rmse_at": {
+        "1": 0.0018921552153938063,
+        "5": 0.0038958465587520235,
+        "10": 0.008669818583451198,
+        "20": 0.019305660220035614,
+        "50": 0.06268022892582445
+      }
+    }
+  },
+  "relative_change_mae": {
+    "val": 2.381340114025381,
+    "test": 0.6206159769272975
+  },
+  "clearly_worse_threshold": 0.1,
+  "verdict": "held-out MAE clearly worse without material conditioning: the model uses material properties",
+  "note": "same architecture and parameter count; material latent replaced by zeros; same splits (seed 0), same time-capped schedule",
+  "ablated_run": {
+    "baseline_mean_first_rupture": 66.5850622406639,
+    "train_rupturing_rollouts": 241,
+    "val": {
+      "rollouts": 100,
+      "ruptured": 64,
+      "ttf": {
+        "n_ruptured": 64,
+        "n_rollouts": 100,
+        "mae": 58.91193187236786,
+        "signed_mean_error": 58.75568187236786,
+        "baseline_mae": 15.028915975103736,
+        "baseline_signed_mean_error": 2.428812240663902,
+        "relative_improvement": -2.9199055986445637
+      },
+      "auc_survive_fail": 0.4546440972222222,
+      "rmse_at": {
+        "1": 0.0019008657263095503,
+        "5": 0.004041637017712871,
+        "10": 0.00956000100393848,
+        "20": 0.020143712976314187,
+        "50": 0.061807856389431155
+      }
+    },
+    "test": {
+      "rollouts": 96,
+      "ruptured": 54,
+      "ttf": {
+        "n_ruptured": 54,
+        "n_rollouts": 96,
+        "mae": 45.19004355536567,
+        "signed_mean_error": 45.19004355536567,
+        "baseline_mae": 15.520900568618408,
+        "baseline_signed_mean_error": -8.840863685262025,
+        "relative_improvement": -1.9115606633506226
+      },
+      "auc_survive_fail": 0.4384920634920635,
+      "rmse_at": {
+        "1": 0.0018921552153938063,
+        "5": 0.0038958465587520235,
+        "10": 0.008669818583451198,
+        "20": 0.019305660220035614,
+        "50": 0.06268022892582445
+      }
+    },
+    "name": "e1_zero_material",
+    "overrides": {
+      "zero_material": true
+    },
+    "gate1": {
+      "attempt": 1,
+      "lr": 0.001,
+      "val_latent_init": 1.2697150707244873,
+      "val_latent_end": 0.07400888204574585,
+      "ratio": 0.05828778735651069,
+      "pass": true,
+      "val_latent_persistence": 0.073663130402565
+    },
+    "train_wall_s": 604.9648333999794,
+    "total_wall_s": 605.7236570999958,
+    "iters_per_phase_logged": {
+      "1": 100,
+      "2": 7200,
+      "3": 3900
+    }
+  },
+  "wall_s": 608.0325277000666
+}

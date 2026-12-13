@@ -1,0 +1,26 @@
+{
+  "r2_species_heldout": {
+    "strength": 0.00045631659356659693,
+    "strain": -0.005402080453152491,
+    "E": -0.1251873033105133,
+    "toughness": -0.016388171035652155
+  },
+  "r2_mean": -0.03663030955143784,
+  "alpha": 1000.0,
+  "cv_sse": {
+    "0.1": 3435.6237698936293,
+    "1.0": 3431.2888645425837,
+    "10.0": 3398.3107244348053,
+    "100.0": 3287.5746429327783,
+    "1000.0": 3204.6326474541547
+  },
+  "rows_train": 793,
+  "rows_test": 240,
+  "species_train": 151,
+  "species_test": 38,
+  "n_features": 38,
+  "model": "ridge regression on standardised composition + poly-Ala / GGX / repeat-spacer features",
+  "comparison_caveat": "Lu, Kaplan & Buehler 2023 (10.1002/adfm.202311324) report an average R-squared near 0.75 for forward prediction and Pandey, Chen & Keten 2024 (10.1038/s43246-024-00519-y) report their own figures; their splits and feature sets differ from this species-held-out ridge baseline, so any comparison is indicative only, not like-for-like.",
+  "note": "rows sharing a measured tuple are not deduplicated; the species split keeps them on one side",
+  "wall_s": 0.17919870000332594
+}

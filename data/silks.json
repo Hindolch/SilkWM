@@ -1,0 +1,388 @@
+{
+  "silks": [
+    {
+      "id": "silk00",
+      "source_row": 472,
+      "idv": 5018,
+      "species": "Gen. sp. (OTU0124)",
+      "family": "Araneidae",
+      "E1": 1.01,
+      "yield_strain": 0.034425,
+      "E2": 1.1404659498207885,
+      "failure_strain": 0.153,
+      "measured": {
+        "strength": 0.17,
+        "strain": 15.3,
+        "E": 1.01,
+        "toughness": 0.015
+      },
+      "measured_sd": {
+        "strengthSD": 0.05,
+        "strainSD": 2.7,
+        "ESD": 0.3,
+        "toughnessSD": 0.008
+      },
+      "rows_sharing_tuple": 9,
+      "conversion": {
+        "yield_strain_unclipped": -0.25791855203619873,
+        "clip_active": true,
+        "toughness_model": 0.012738722625,
+        "toughness_rel_error": 0.15075182499999992
+      },
+      "selected_as_extreme": true,
+      "heldout": false
+    },
+    {
+      "id": "silk01",
+      "source_row": 860,
+      "idv": 6783,
+      "species": "Deinopis sp. (OTU0719)",
+      "family": "Deinopidae",
+      "E1": 31.2,
+      "yield_strain": 0.02387820512820513,
+      "E2": 21.261052503201412,
+      "failure_strain": 0.129,
+      "measured": {
+        "strength": 2.98,
+        "strain": 12.9,
+        "E": 31.2,
+        "toughness": 0.203
+      },
+      "measured_sd": {
+        "strengthSD": 0.38,
+        "strainSD": 2.5,
+        "ESD": 7.2,
+        "toughnessSD": 0.048
+      },
+      "rows_sharing_tuple": 1,
+      "conversion": {
+        "yield_strain_unclipped": 0.02065467075038289,
+        "clip_active": true,
+        "toughness_model": 0.20468397435897434,
+        "toughness_rel_error": 0.008295440191991759
+      },
+      "selected_as_extreme": true,
+      "heldout": false
+    },
+    {
+      "id": "silk02",
+      "source_row": 333,
+      "idv": 4275,
+      "species": "Enoplognatha margarita",
+      "family": "Theridiidae",
+      "E1": 14.2,
+      "yield_strain": 0.06300000000000001,
+      "E2": 12.199999999999987,
+      "failure_strain": 0.07,
+      "measured": {
+        "strength": 0.98,
+        "strain": 7.0,
+        "E": 14.2,
+        "toughness": 0.037
+      },
+      "measured_sd": {
+        "strengthSD": 0.22,
+        "strainSD": 2.0,
+        "ESD": 2.06,
+        "toughnessSD": 0.006
+      },
+      "rows_sharing_tuple": 2,
+      "conversion": {
+        "yield_strain_unclipped": 0.3857142857142845,
+        "clip_active": true,
+        "toughness_model": 0.03474100000000001,
+        "toughness_rel_error": 0.06105405405405379
+      },
+      "selected_as_extreme": true,
+      "heldout": false
+    },
+    {
+      "id": "silk03",
+      "source_row": 9,
+      "idv": 316,
+      "species": "Araneus pinguis",
+      "family": "Araneidae",
+      "E1": 4.2,
+      "yield_strain": 0.05892857142857143,
+      "E2": 1.5695304242790273,
+      "failure_strain": 0.532,
+      "measured": {
+        "strength": 0.99,
+        "strain": 53.2,
+        "E": 4.2,
+        "toughness": 0.121
+      },
+      "measured_sd": {
+        "strengthSD": 0.47,
+        "strainSD": 3.7,
+        "ESD": 0.7,
+        "toughnessSD": 0.036
+      },
+      "rows_sharing_tuple": 2,
+      "conversion": {
+        "yield_strain_unclipped": -0.2287688846030215,
+        "clip_active": true,
+        "toughness_model": 0.30000535714285714,
+        "toughness_rel_error": 1.4793831168831169
+      },
+      "selected_as_extreme": true,
+      "heldout": true
+    },
+    {
+      "id": "silk04",
+      "source_row": 647,
+      "idv": 5564,
+      "species": "Araneus sp. (OTU0080)",
+      "family": "Araneidae",
+      "E1": 4.61,
+      "yield_strain": 0.15673439960536545,
+      "E2": 7.982911240022965,
+      "failure_strain": 0.313,
+      "measured": {
+        "strength": 1.97,
+        "strain": 31.3,
+        "E": 4.61,
+        "toughness": 0.267
+      },
+      "measured_sd": {
+        "strengthSD": 0.19,
+        "strainSD": 11.9,
+        "ESD": 1.13,
+        "toughnessSD": 0.136
+      },
+      "rows_sharing_tuple": 10,
+      "conversion": {
+        "yield_strain_unclipped": 0.15673439960536545,
+        "clip_active": false,
+        "toughness_model": 0.267,
+        "toughness_rel_error": 0.0
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk05",
+      "source_row": 615,
+      "idv": 5457,
+      "species": "Araneus pentagrammicus",
+      "family": "Araneidae",
+      "E1": 2.19,
+      "yield_strain": 0.0410958904109589,
+      "E2": 0.8884381338742395,
+      "failure_strain": 0.345,
+      "measured": {
+        "strength": 0.36,
+        "strain": 34.5,
+        "E": 2.19,
+        "toughness": 0.05
+      },
+      "measured_sd": {
+        "strengthSD": 0.09,
+        "strainSD": 3.8,
+        "ESD": 0.37,
+        "toughnessSD": 0.013
+      },
+      "rows_sharing_tuple": 5,
+      "conversion": {
+        "yield_strain_unclipped": -0.06118063455947412,
+        "clip_active": true,
+        "toughness_model": 0.07022773972602739,
+        "toughness_rel_error": 0.4045547945205477
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk06",
+      "source_row": 593,
+      "idv": 5290,
+      "species": "Leucauge tessellata",
+      "family": "Tetragnathidae",
+      "E1": 15.1,
+      "yield_strain": 0.1188,
+      "E2": 8.796969696969695,
+      "failure_strain": 0.132,
+      "measured": {
+        "strength": 1.91,
+        "strain": 13.2,
+        "E": 15.1,
+        "toughness": 0.167
+      },
+      "measured_sd": {
+        "strengthSD": 0.14,
+        "strainSD": 3.4,
+        "ESD": 2.09,
+        "toughnessSD": 0.025
+      },
+      "rows_sharing_tuple": 4,
+      "conversion": {
+        "yield_strain_unclipped": 0.9841346153846136,
+        "clip_active": true,
+        "toughness_model": 0.13100208000000002,
+        "toughness_rel_error": 0.21555640718562866
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk07",
+      "source_row": 213,
+      "idv": 3801,
+      "species": "Micrathena sagittata",
+      "family": "Araneidae",
+      "E1": 9.54,
+      "yield_strain": 0.029499717126000146,
+      "E2": 3.7984762140501096,
+      "failure_strain": 0.245,
+      "measured": {
+        "strength": 1.1,
+        "strain": 24.5,
+        "E": 9.54,
+        "toughness": 0.153
+      },
+      "measured_sd": {
+        "strengthSD": 0.08,
+        "strainSD": 7.9,
+        "ESD": 1.9,
+        "toughnessSD": 0.038
+      },
+      "rows_sharing_tuple": 2,
+      "conversion": {
+        "yield_strain_unclipped": 0.029499717126000146,
+        "clip_active": false,
+        "toughness_model": 0.153,
+        "toughness_rel_error": 0.0
+      },
+      "selected_as_extreme": false,
+      "heldout": true
+    },
+    {
+      "id": "silk08",
+      "source_row": 823,
+      "idv": 6727,
+      "species": "Argiope keyserlingi",
+      "family": "Araneidae",
+      "E1": 31.7,
+      "yield_strain": 0.04025113958888795,
+      "E2": 6.389366836918099,
+      "failure_strain": 0.22399999999999998,
+      "measured": {
+        "strength": 2.45,
+        "strain": 22.4,
+        "E": 31.7,
+        "toughness": 0.368
+      },
+      "measured_sd": {
+        "strengthSD": 0.43,
+        "strainSD": 6.9,
+        "ESD": 9.7,
+        "toughnessSD": 0.122
+      },
+      "rows_sharing_tuple": 3,
+      "conversion": {
+        "yield_strain_unclipped": 0.04025113958888795,
+        "clip_active": false,
+        "toughness_model": 0.368,
+        "toughness_rel_error": 0.0
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk09",
+      "source_row": 324,
+      "idv": 4204,
+      "species": "Octonoba yesoensis",
+      "family": "Uloboridae",
+      "E1": 3.57,
+      "yield_strain": 0.05952380952380953,
+      "E2": 1.7115187931475322,
+      "failure_strain": 0.43200000000000005,
+      "measured": {
+        "strength": 0.85,
+        "strain": 43.2,
+        "E": 3.57,
+        "toughness": 0.097
+      },
+      "measured_sd": {
+        "strengthSD": 0.25,
+        "strainSD": 5.3,
+        "ESD": 1.73,
+        "toughnessSD": 0.062
+      },
+      "rows_sharing_tuple": 3,
+      "conversion": {
+        "yield_strain_unclipped": -0.25020224199699526,
+        "clip_active": true,
+        "toughness_model": 0.20420238095238097,
+        "toughness_rel_error": 1.1051791850760924
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk10",
+      "source_row": 91,
+      "idv": 2566,
+      "species": "Neoscona theisi",
+      "family": "Araneidae",
+      "E1": 6.68,
+      "yield_strain": 0.09844559585492228,
+      "E2": 1.6632996632996644,
+      "failure_strain": 0.16,
+      "measured": {
+        "strength": 0.76,
+        "strain": 16.0,
+        "E": 6.68,
+        "toughness": 0.076
+      },
+      "measured_sd": {
+        "strengthSD": 0.25,
+        "strainSD": 3.7,
+        "ESD": 1.2,
+        "toughnessSD": 0.073
+      },
+      "rows_sharing_tuple": 6,
+      "conversion": {
+        "yield_strain_unclipped": 0.09844559585492228,
+        "clip_active": false,
+        "toughness_model": 0.076,
+        "toughness_rel_error": 0.0
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    },
+    {
+      "id": "silk11",
+      "source_row": 349,
+      "idv": 4426,
+      "species": "Araneus mitificus",
+      "family": "Araneidae",
+      "E1": 9.01,
+      "yield_strain": 0.057757433482158185,
+      "E2": 1.8566847535801716,
+      "failure_strain": 0.34299999999999997,
+      "measured": {
+        "strength": 1.05,
+        "strain": 34.3,
+        "E": 9.01,
+        "toughness": 0.239
+      },
+      "measured_sd": {
+        "strengthSD": 0.29,
+        "strainSD": 10.1,
+        "ESD": 3.46,
+        "toughnessSD": 0.099
+      },
+      "rows_sharing_tuple": 7,
+      "conversion": {
+        "yield_strain_unclipped": 0.057757433482158185,
+        "clip_active": false,
+        "toughness_model": 0.239,
+        "toughness_rel_error": 0.0
+      },
+      "selected_as_extreme": false,
+      "heldout": false
+    }
+  ]
+}

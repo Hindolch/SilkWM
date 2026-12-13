@@ -1,0 +1,88 @@
+FROM A PROTEIN SEQUENCE TO A TEARING WEB: FINDINGS
+Run finished 2026-12-12T20:01:25Z. Every number below was computed in this run by run_experiment.py; the raw values are in results/sequence_experiment.json.
+
+THE SHORT VERSION
+
+Null result. On the unseen species the sequence-conditioned model and the control, whose sequences were shuffled across silks, are level at predicting when the first thread breaks: their seed ranges overlap. Giving the model the right spidroin sequence instead of another silk's made no measurable difference.
+Over the three seeds, the sequence-conditioned model's first-break error is 17.82, 18.95, 17.14 ms (mean 17.97). The control's is 17.68, 23.95, 18.05 ms (mean 19.89). Always guessing the average training break time gives 10.44 ms. Each error is over the 22 held-out rollouts that break, out of 48.
+Measured against that guess-the-average baseline: neither model beats it on average.
+
+WHAT WAS HELD OUT, AND HOW MUCH DATA IS ON EACH SIDE
+
+The property table has 1033 rows. 0 were dropped for a missing stiffness, strength, breaking strain or sequence, which leaves 1033 rows from 189 species. The simulator's 12 silks are 12 distinct species. Each silk uses the one spidroin sequence of the table row its measured properties came from.
+The held-out species is Araneus pinguis (silk03). It was chosen because it is the mid-range silk closest to the centre of the property space. That makes it the zero-shot case most inside the training range, so it gives the sequence its best chance. Everything from this species is test data. The table holds 2 complete sequences for it, and the model reads the one paired with the silk's measured properties.
+The training side is 10 species, one silk and one sequence each: Araneus mitificus, Araneus pentagrammicus, Araneus sp. (OTU0080), Argiope keyserlingi, Deinopis sp. (OTU0719), Enoplognatha margarita, Gen. sp. (OTU0124), Leucauge tessellata, Neoscona theisi, Octonoba yesoensis. The table holds 91 complete sequences for these species, but only the 10 paired with the simulated silks are used. No species appears on both sides, and the held-out sequence matches no training sequence.
+The second species that never appears in the rollout training data, Micrathena sagittata (silk07), is used on neither side here.
+Rollouts: 380 for training and 100 for validation (unseen drops on the training species), the same whole-rollout split used throughout the project. The zero-shot test uses all 48 rollouts of Araneus pinguis: 8 landing nodes by 6 drop cases, 22 of which break a thread within the 60 ms recorded.
+
+HOW THE SEQUENCE IS REPRESENTED
+
+Representation: ESM-2 esm2_t6_8M_UR50D (fair-esm), frozen, final layer 6, mean-pooled over residues, giving 320 numbers per sequence. It is the smallest ESM-2 checkpoint and loads and runs on this laptop's CPU in seconds. Nothing in it is fine-tuned. Each embedding dimension is standardised using the ten training silks.
+Before the embedding reaches the model, a learned linear layer projects it to 8 dimensions. That output feeds the unchanged material encoder (8 -> 32 -> 16) that previously read the four law parameters. 8 was chosen over 16 because there are only ten training species. Even 8 dimensions are enough to tell ten points apart, though, so the projection does not stop the model memorising one code per silk. That is exactly why the control matters.
+The control is the shuffled one. Each training silk is given another training silk's embedding, through a fixed derangement (silk00<-silk06, silk01<-silk05, silk02<-silk11, silk04<-silk00, silk05<-silk10, silk06<-silk02, silk08<-silk01, silk09<-silk08, silk10<-silk09, silk11<-silk04). The inputs keep the same values and the same spread. The control can still tell the ten silks apart and memorise each one; it just cannot learn a sequence-to-physics mapping that is true. At test time both models receive the held-out species' real embedding. Shuffling was chosen over zeroing because zeroing would remove the per-silk identity as well. A sequence model beating a zeroed control would then show only that some per-silk input helps, not that the sequence carries physics.
+Both models have 951,513 parameters.
+
+DID TRAINING CONVERGE, AND HOW LONG DID IT TAKE
+
+Every model followed the same schedule at a stride of 10 frames (5 ms per step). It began with single-step training, which stops once the validation latent loss has fallen tenfold (capped at 3000 iterations). Then came 6000 iterations unrolling 5 steps, then 4000 unrolling 10 steps, at batch 128, learning rate 1e-3 and AdamW.
+  sequence seed 0: 9.1 min. Single-step training ran 200 iterations. Validation latent loss went from 1.660 at initialisation to 0.2370 at the end, which is 0.575 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 15.3%.
+  control seed 0: 9.7 min. Single-step training ran 200 iterations. Validation latent loss went from 1.660 at initialisation to 0.2137 at the end, which is 0.552 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 9.4%.
+  sequence seed 1: 9.2 min. Single-step training ran 500 iterations. Validation latent loss went from 1.551 at initialisation to 0.2708 at the end, which is 0.761 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 3.5%.
+  control seed 1: 9.0 min. Single-step training ran 300 iterations. Validation latent loss went from 1.551 at initialisation to 0.2508 at the end, which is 0.724 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 2.8%.
+  sequence seed 2: 9.8 min. Single-step training ran 400 iterations. Validation latent loss went from 1.398 at initialisation to 0.2145 at the end, which is 0.683 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 9.5%.
+  control seed 2: 9.3 min. Single-step training ran 400 iterations. Validation latent loss went from 1.397 at initialisation to 0.2687 at the end, which is 0.823 times the loss of simply copying the previous latent. Over the last fifth of training it rose by 1.2%.
+All six models trained in 56 min in total, roughly 9 min each. Every run finished below the copy-previous-latent loss, so the transition learned dynamics rather than persistence. Not every run had levelled off: some moved by 10% or more over the last fifth. In 6 of 6 runs the single-step validation loss rose during the 10-step unroll training. That loss is not what the 10-step training optimises, so this is not divergence. It does mean the runs are converged in schedule, not tuned to a minimum.
+
+THE COMPARISON ON THE UNSEEN SPECIES
+
+This is judged by a rule fixed and logged before any result existed. The sequence-conditioned model 'beats' the control on a metric only if its three-seed mean is better and every one of its seeds is better than every control seed. Otherwise the two are 'level'.
+
+When the first thread breaks. The sequence-conditioned model is level with the control on this. The error is in ms over the 22 breaking rollouts, per seed: sequence 17.82, 18.95, 17.14; control 17.68, 23.95, 18.05; guess-the-average 10.44. Signed mean error (positive means predicted late): sequence -6.82, -7.95, -6.14; control -0.46, +8.41, -7.05.
+Whether a thread breaks at all. The sequence-conditioned model is level with the control on this. The survives-or-breaks AUC over all 48 rollouts, where 0.5 is chance: sequence 0.862, 0.864, 0.884; control 0.972, 0.963, 0.864. For the seed-0 models, the countdown reaching zero inside the recording was read as a yes/no verdict:
+  sequence-conditioned: of the 22 rollouts that break, it calls 19 and misses 3. Of the 26 that hold, it wrongly calls a break on 7.
+  control: of the 22 rollouts that break, it calls 17 and misses 5. Of the 26 that hold, it wrongly calls a break on 1.
+
+Where the nodes are. This is open-loop node position error as a fraction of the web radius, from the contact frame onward. Seed values are given at each time, with the two reference lines beside them:
+  5 ms: sequence 0.0047, 0.0086, 0.0042 (is level with the control); control 0.0054, 0.0076, 0.0039. Holding the first frame gives 0.0115; copying the true previous frame gives 0.0115.
+  10 ms: sequence 0.0032, 0.0076, 0.0037 (is level with the control); control 0.0049, 0.0065, 0.0025. Holding the first frame gives 0.0350; copying the true previous frame gives 0.0250.
+  25 ms: sequence 0.0049, 0.0066, 0.0054 (beats the control); control 0.0087, 0.0080, 0.0079. Holding the first frame gives 0.1059; copying the true previous frame gives 0.0235.
+  50 ms: sequence 0.1155, 0.1153, 0.1096 (is level with the control); control 0.1044, 0.1046, 0.1147. Holding the first frame gives 0.1863; copying the true previous frame gives 0.0259.
+The sequence-conditioned model does NOT beat copy-previous-frame at 50 ms. (On a three-seed mean. Copy-previous is handed the true previous frame, so it is a demanding reference for an open-loop model.)
+The control does NOT beat copy-previous-frame at 50 ms. (On a three-seed mean. Copy-previous is handed the true previous frame, so it is a demanding reference for an open-loop model.)
+
+How far the threads stretch. The model has no strain output, so strain is computed from its predicted node positions and compared with the simulator's strain on threads still intact at that moment. The error is RMSE in strain units:
+  5 ms: sequence 0.0027, 0.0029, 0.0030 (is level with the control); control 0.0024, 0.0025, 0.0027. Holding the first frame gives 0.0010; copying the true previous frame gives 0.0010.
+  10 ms: sequence 0.0030, 0.0032, 0.0039 (is level with the control); control 0.0028, 0.0032, 0.0033. Holding the first frame gives 0.0031; copying the true previous frame gives 0.0022.
+  25 ms: sequence 0.0102, 0.0236, 0.0119 (is level with the control); control 0.0112, 0.0161, 0.0133. Holding the first frame gives 0.0218; copying the true previous frame gives 0.0086.
+  50 ms: sequence 0.2038, 0.2116, 0.2085 (is level with the control); control 0.2046, 0.1301, 0.2107. Holding the first frame gives 0.0697; copying the true previous frame gives 0.0210.
+
+For context, on the training species. On validation rollouts (unseen drops on silks the models trained on), the first-break error over 64 breaking rollouts is: sequence 3.95, 3.38, 2.53 ms; control 3.73, 4.44, 4.67 ms; guess-the-average 7.51 ms.
+A reference from earlier work. The same architecture given the four measured law parameters instead of a sequence (the stride-10 checkpoint from the earlier stride experiment, trained on the identical split, one seed) gets 10.43 ms first-break error (signed +10.39) and AUC 0.918 on these same 48 rollouts. Its position error is 0.0059 at 25 ms and 0.0331 at 50 ms, and its strain error is 0.0296 at 50 ms. That model was evaluated here but not retrained, and it is one seed, so its numbers are context, not part of the comparison.
+The whole trajectory. Position error every 5 ms, as a fraction of web radius. The sequence and control figures are three-seed means; the law-parameter model is one seed:
+  5 ms: 0.0059 / 0.0056 / 0.0041; 10 ms: 0.0048 / 0.0046 / 0.0057; 15 ms: 0.0040 / 0.0043 / 0.0063; 20 ms: 0.0042 / 0.0053 / 0.0059; 25 ms: 0.0056 / 0.0082 / 0.0059; 30 ms: 0.0111 / 0.0178 / 0.0065; 35 ms: 0.0614 / 0.0469 / 0.0068; 40 ms: 0.0883 / 0.0807 / 0.0077; 45 ms: 0.1042 / 0.0957 / 0.0234; 50 ms: 0.1134 / 0.1079 / 0.0331; 55 ms: 0.1141 / 0.1129 / 0.0769 (sequence / control / law parameters).
+On this species the earliest first break is at 28.5 ms and the median at 43.8 ms.
+
+WHAT THIS SAYS PHYSICALLY
+
+On this test, the spidroin sequence did not carry physics that transferred to a species the model had never seen. The model given each silk's real sequence is level with the model given deliberately mismatched sequences on four things: when the first thread breaks, whether one breaks at all, where the nodes go, and how far the threads stretch. The single exception is position error at 25 ms. With about ten comparisons under the rule, one such 'win' is roughly what chance alone produces. Neither model beats simply guessing the average break time on the unseen species.
+Both models do well on new drops onto the ten silks they trained on. So the sequence input is working as a label for a silk the model already knows, not as a description of that silk's mechanics. A shuffled label works about as well.
+The same architecture given the four measured law parameters, one seed, keeps the whole web tracked until about 40 ms on this species. Both sequence models lose it between 30 and 40 ms. That is when this silk's earliest threads start to break, and when the silk's yield and failure behaviour starts to govern the motion. That is the part the sequence did not supply.
+This does not show that a spidroin sequence holds no mechanical information. Published sequence-to-property models report some. What it shows is that ten training species, one sequence each, are too few for a world model to learn that mapping implicitly through web dynamics. Getting there would need many more simulated silks, or a sequence-to-property step trained on the whole property table and fed to the model explicitly.
+
+WHAT SURPRISED ME, AND WHAT I HAD TO WORK AROUND
+
+The open-loop rollout breaks down abruptly. Until about 25 ms both sequence models track the unseen web to within about one percent of its radius, well inside the copy-previous-frame reference. Over the next 10-15 ms the error grows roughly tenfold. By 50 ms the strain error is worse than holding the first frame still. I checked what happens on the rollout drawn in the comparison figure. At 20 ms the predicted web sags almost exactly as the simulated one does. By 40 ms the predicted web has sprung back almost flat, while the landing node keeps sinking. In both models every thread drawn as gone at 40 ms is attached to the landing node, stretched past failure by that mismatch. These are artefacts, not a predicted tear pattern.
+The control has the better survives-or-breaks AUC on two of three seeds. That is not a win under the rule, but it points the opposite way to the hypothesis.
+The sequence-conditioned model predicts the first break early, by about 6-8 ms, on every seed. The control's timing error swings from early to late across seeds. The real sequence made the timing error more consistent, not smaller. The law-parameter model errs late instead.
+ESM-2 (fair-esm) ran on the CPU without problems, and the run completed at the first attempt.
+After the run I fixed four mistakes in the reporting code, all wording, none affecting any computed number:
+- The per-model log lines labelled frame 50 as '50 ms' when it is 25 ms.
+- A verdict was missing its verb ('level with' instead of 'is level with').
+- The convergence summary joined two unrelated claims into one sentence.
+- The late-training change was reported as 'changed by' when the validation loss had actually risen.
+The figures and this file were then regenerated from the saved results and checkpoints without retraining.
+One data limitation: the table has only two complete sequences for the held-out species, and 91 for the ten training species, of which the model sees ten.
+
+CAVEATS THAT TRAVEL WITH THESE NUMBERS
+
+One held-out species, 48 rollouts, three seeds per model. The simulator gives the radial and spiral threads the same silk and uses a bilinear tension-only law fitted to four measured numbers. The sequence therefore has, at most, four numbers' worth of physics to recover. The figures show seed 0; the bands on the error curve show the range over three seeds. The property table is Silkome MaSp (lamm-mit/silkome-masp), licensed CC BY-NC 4.0.
