@@ -1,6 +1,7 @@
 .venv/
 env/
 venv/
+.venv_video/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -17,6 +18,7 @@ checkpoints/
 *.npz
 *.pt
 *.pth
+*.pdf
 
 .DS_Store
 Thumbs.db
