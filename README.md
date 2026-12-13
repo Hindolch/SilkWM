@@ -1,6 +1,6 @@
 # Can a world model read web mechanics from silk protein sequence?
 
-![Overview: spidroin sequences pass through frozen ESM-2 to an 8-number material input for a latent world model, whose predictions are scored against a simulator built from measured silk properties. Result panel: first-break error on 15 unseen species for three experiments.](results/overview.png)
+![Overview: spidroin sequences pass through frozen ESM-2 to an 8-number material input for a latent world model, whose predictions are scored against a simulator built from measured silk properties. Result panel: first-break error on 15 unseen species for three experiments.](results/updated_overview.png)
 
 Each species' spidroin sequences become an 8-number material input, and the world model uses it to predict, from the moment a mass lands, how the web deforms and when the first thread breaks. The predictions are scored against a simulator driven by the species' measured silk properties, on 15 species never seen in training, beside a shuffled control and an oracle that is given the true thread law.
 
